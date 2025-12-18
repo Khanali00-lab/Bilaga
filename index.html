@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategisk Begreppsmatris | Utredningsgrupp H</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #0a1929;
+            --accent: #1e88e5;
+            --accent-light: #90caf9;
+            --border: #e2e8f0;
+            --bg: #f8fafc;
+            --text: #2d3748;
+            --muted: #64748b;
+            --light-bg: #f1f5f9;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gdpr: #4f46e5;
+            --it: #0ea5e9;
+            --cloud: #8b5cf6;
+            --arch: #14b8a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e3e8f0 100%);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header med gradient */
+        .main-header {
+            background: linear-gradient(90deg, var(--navy) 0%, #1e293b 100%);
+            color: white;
+            padding: 1.5rem 0;
+            border-bottom: 4px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo-icon {
+            background: var(--accent);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .title-block h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.3;
+        }
+        
+        .title-block .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 400;
+            margin-top: 0.2rem;
+        }
+        
+        .university-info {
+            text-align: right;
+            font-size: 0.85rem;
+        }
+        
+        .university-info .department {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        
+        .university-info .university {
+            opacity: 0.9;
+        }
+        
+        /* Kontrollpanel */
+        .controls-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.8rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            background-color: var(--light-bg);
+            transition: all 0.3s;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+        }
+        
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .filter-tag {
+            padding: 0.4rem 0.8rem;
+            background: var(--light-bg);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .filter-tag:hover {
+            transform: translateY(-2px);
+        }
+        
+        .filter-tag.active {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .tag-gdpr { border-left: 3px solid var(--gdpr); }
+        .tag-it { border-left: 3px solid var(--it); }
+        .tag-cloud { border-left: 3px solid var(--cloud); }
+        .tag-arch { border-left: 3px solid var(--arch); }
+        
+        .stats {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-left: auto;
+        }
+        
+        /* Huvudinnehåll */
+        .main-content {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 3rem;
+        }
+        
+        /* Tabell med förbättrad design */
+        .concepts-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .concepts-table thead {
+            background: linear-gradient(90deg, var(--navy) 0%, #1e293b 100%);
+            color: white;
+        }
+        
+        .concepts-table th {
+            text-align: left;
+            padding: 1.2rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        .concepts-table th i {
+            margin-right: 0.5rem;
+        }
+        
+        .concepts-table tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        
+        .concepts-table tbody tr:hover {
+            background-color: #f8fafc;
+            transform: translateX(4px);
+        }
+        
+        .concepts-table td {
+            padding: 1.3rem 1.5rem;
+            vertical-align: top;
+        }
+        
+        .term-cell {
+            width: 20%;
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1rem;
+            position: relative;
+        }
+        
+        .term-id {
+            display: inline-block;
+            background: var(--light-bg);
+            color: var(--muted);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            margin-right: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .desc-cell {
+            width: 45%;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+        
+        .ref-cell {
+            width: 35%;
+            font-size: 0.82rem;
+        }
+        
+        .category-tag {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+        
+        .category-gdpr { background: #e0e7ff; color: var(--gdpr); }
+        .category-it { background: #e0f2fe; color: var(--it); }
+        .category-cloud { background: #f3e8ff; color: var(--cloud); }
+        .category-arch { background: #ccfbf1; color: var(--arch); }
+        
+        .sources-list {
+            margin-top: 0.5rem;
+        }
+        
+        .source-item {
+            margin-bottom: 0.6rem;
+            padding-left: 0.5rem;
+            border-left: 2px solid var(--accent-light);
+        }
+        
+        .source-link {
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color 0.2s;
+        }
+        
+        .source-link:hover {
+            color: var(--navy);
+            text-decoration: underline;
+        }
+        
+        .source-link i {
+            font-size: 0.7rem;
+            opacity: 0.7;
+        }
+        
+        .link-badge {
+            display: inline-block;
+            background: #f1f5f9;
+            color: var(--muted);
+            font-size: 0.7rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 3px;
+            margin-left: 0.5rem;
+        }
+        
+        /* Footer med bilaga-info */
+        .main-footer {
+            background: var(--navy);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 4px solid var(--accent);
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .report-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .report-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        .footer-note {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsiv design */
+        @media (max-width: 1024px) {
+            .concepts-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .term-cell, .desc-cell, .ref-cell {
+                min-width: 200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .university-info {
+                text-align: left;
+            }
+            
+            .controls-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .stats {
+                margin-left: 0;
+            }
+            
+            .concepts-table th, 
+            .concepts-table td {
+                padding: 1rem;
+            }
+        }
+        
+        /* Animeringar */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .concepts-table tbody tr {
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        /* Print-stilar */
+        @media print {
+            body {
+                background: white;
+                font-size: 12pt;
+            }
+            
+            .main-header, .controls-panel {
+                display: none;
+            }
+            
+            .main-content {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            
+            .main-footer {
+                background: white;
+                color: black;
+                border-top: 2px solid black;
+            }
+            
+            .source-link {
+                color: black;
+                text-decoration: underline;
+            }
+        }
+        
+        /* Extra funktioner */
+        .copy-btn {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            margin-left: 0.5rem;
+            transition: color 0.2s;
+        }
+        
+        .copy-btn:hover {
+            color: var(--accent);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--muted);
+            display: none;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 99;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header med institutionens info -->
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <div class="title-block">
+                    <h1>Strategisk Begreppsmatris</h1>
+                    <div class="subtitle">Underlag för digital styrning, arkitektur och regelefterlevnad</div>
+                </div>
+            </div>
+            <div class="university-info">
+                <div class="department">Utredningsgrupp H • Inst. för tillämpad IT</div>
+                <div class="university">Göteborgs Universitet</div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <!-- Kontrollpanel för filtrering och sökning -->
+        <div class="controls-panel">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Sök bland begrepp, definitioner eller källor...">
+            </div>
+            
+            <div class="filter-tags">
+                <div class="filter-tag active tag-gdpr" data-filter="all">
+                    <i class="fas fa-layer-group"></i> Alla (17)
+                </div>
+                <div class="filter-tag tag-gdpr" data-filter="gdpr">
+                    <i class="fas fa-shield-alt"></i> GDPR
+                </div>
+                <div class="filter-tag tag-it" data-filter="it">
+                    <i class="fas fa-server"></i> IT-styrning
+                </div>
+                <div class="filter-tag tag-cloud" data-filter="cloud">
+                    <i class="fas fa-cloud"></i> Molnteknik
+                </div>
+            </div>
+            
+            <div class="stats">
+                <span id="visibleCount">17</span> av 17 begrepp visas
+            </div>
+        </div>
+        
+        <!-- Huvudtabell med begrepp -->
+        <div class="main-content">
+            <table class="concepts-table">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-font"></i> Begrepp</th>
+                        <th><i class="fas fa-info-circle"></i> Definition & Kontext</th>
+                        <th><i class="fas fa-link"></i> Källor & Dokumentation</th>
+                    </tr>
+                </thead>
+                <tbody id="conceptsTable">
+                    <!-- Ambidextri -->
+                    <tr data-category="it" data-terms="ambidextri organisatorisk ambidexterity exploitation exploration">
+                        <td class="term-cell">
+                            <span class="term-id">01</span>
+                            Ambidextri
+                            <button class="copy-btn" title="Kopiera term" data-term="Ambidextri">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-it">IT-styrning</div>
+                            Förmågan att balansera effektiv drift (exploitation) med innovation (exploration). Centralt inom offentlig sektors digitalisering.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    Magnusson et al. (2020). Efficiency creep and shadow innovation. EJIS.
+                                    <a href="https://doi.org/10.1080/0960085X.2020.1740617" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> Länk
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Ansvarsskyldighet -->
+                    <tr data-category="gdpr" data-terms="ansvarsskyldighet accountability gdpr bevisbörda dokumentation">
+                        <td class="term-cell">
+                            <span class="term-id">02</span>
+                            Ansvarsskyldighet
+                            <button class="copy-btn" title="Kopiera term" data-term="Ansvarsskyldighet">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-gdpr">GDPR</div>
+                            Krav att inte bara följa reglerna, utan även kunna bevisa det proaktivt genom dokumentation, riskanalyser och rutiner.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    GDPR, Artikel 5.2
+                                    <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> Lagtext
+                                    </a>
+                                    <span class="link-badge">EU</span>
+                                </div>
+                                <div class="source-item">
+                                    EU-kommissionen – Accountability principle
+                                    <a href="https://commission.europa.eu/law/law-topic/data-protection_en" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> Guide
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Compliance -->
+                    <tr data-category="gdpr,it" data-terms="compliance regelefterlevnad lagar regler standarder">
+                        <td class="term-cell">
+                            <span class="term-id">03</span>
+                            Compliance
+                            <button class="copy-btn" title="Kopiera term" data-term="Compliance">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-gdpr">GDPR</div>
+                            Efterlevnad av tillämpliga lagar, regler och informationssäkerhetsstandarder. Inkluderar både formell och substansiell efterlevnad.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    Integritetsskyddsmyndigheten (IMY)
+                                    <a href="https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/ansvarsskyldighet/" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> Vägledning
+                                    </a>
+                                    <span class="link-badge">Svensk</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Dataminimering -->
+                    <tr data-category="gdpr" data-terms="dataminimering data minimering personuppgifter nödvändighet">
+                        <td class="term-cell">
+                            <span class="term-id">04</span>
+                            Dataminimering
+                            <button class="copy-btn" title="Kopiera term" data-term="Dataminimering">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-gdpr">GDPR</div>
+                            Endast nödvändiga personuppgifter får samlas in och behandlas. Kräver regelbundna granskningar av dataflöden.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    GDPR, Artikel 5.1 c
+                                    <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> Lagtext
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Datasuveränitet -->
+                    <tr data-category="it,cloud" data-terms="datasuveränitet suveränitet data lagring jurisdiktion">
+                        <td class="term-cell">
+                            <span class="term-id">05</span>
+                            Datasuveränitet
+                            <button class="copy-btn" title="Kopiera term" data-term="Datasuveränitet">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-arch">Arkitektur</div>
+                            Kontroll över lagringsplats, åtkomst och jurisdiktion för organisationens data. Viktigt vid molnmigrering.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    Computer Sweden IT-ordlista
+                                    <a href="https://it-ord.idg.se/ord/datasuveranitet/" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> IT-ordlista
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- DPIA -->
+                    <tr data-category="gdpr" data-terms="dpia data protection impact assessment konsekvensbedömning risk">
+                        <td class="term-cell">
+                            <span class="term-id">06</span>
+                            DPIA
+                            <button class="copy-btn" title="Kopiera term" data-term="DPIA">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-gdpr">GDPR</div>
+                            Data Protection Impact Assessment. Konsekvensbedömning vid behandling som innebär hög risk för individers integritet.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    Computer Sweden
+                                    <a href="https://it-ord.idg.se/?s=DPIA" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> IT-ord
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- GDPR -->
+                    <tr data-category="gdpr" data-terms="gdpr dataskyddsförordningen eu personuppgifter integritet">
+                        <td class="term-cell">
+                            <span class="term-id">07</span>
+                            GDPR
+                            <button class="copy-btn" title="Kopiera term" data-term="GDPR">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-gdpr">GDPR</div>
+                            Dataskyddsförordningen (2016/679). EU-förordning som skyddar individens rättigheter vid personuppgiftsbehandling.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    EU-förordning 2016/679
+                                    <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> Full text
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Hybridlösning -->
+                    <tr data-category="cloud,arch" data-terms="hybridlösning hybrid it hybridmoln on-premise moln">
+                        <td class="term-cell">
+                            <span class="term-id">08</span>
+                            Hybridlösning
+                            <button class="copy-btn" title="Kopiera term" data-term="Hybridlösning">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-cloud">Molnteknik</div>
+                            Arkitektur som kombinerar lokal drift (On-premise) med externa molntjänster. Ger flexibilitet men ökad komplexitet.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    NIST SP 800-145
+                                    <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> Standard
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Inlåsningseffekt -->
+                    <tr data-category="it,cloud" data-terms="inlåsningseffekt vendor lock-in beroende leverantör system">
+                        <td class="term-cell">
+                            <span class="term-id">09</span>
+                            Inlåsningseffekt
+                            <button class="copy-btn" title="Kopiera term" data-term="Inlåsningseffekt">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-it">IT-styrning</div>
+                            Vendor Lock-in. Beroenden som gör det svårt eller kostsamt att byta system eller leverantör.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    Xpert.digital analys
+                                    <a href="https://xpert.digital/farorna-med-leverantorens-inl%C3%A5sning/" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> Analys
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Molntjänster -->
+                    <tr data-category="cloud" data-terms="molntjänster cloud computing iaas paas saas">
+                        <td class="term-cell">
+                            <span class="term-id">10</span>
+                            Molntjänster
+                            <button class="copy-btn" title="Kopiera term" data-term="Molntjänster">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-cloud">Molnteknik</div>
+                            Leverans av IT-resurser (servrar, lagring, nätverk, programvara) via internet istället för lokal drift.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    Computer Sweden
+                                    <a href="https://it-ord.idg.se/?s=Molntj%C3%A4nst" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> IT-ord
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Monolitsystem -->
+                    <tr data-category="arch" data-terms="monolitsystem monolitisk arkitektur system sammanhållet">
+                        <td class="term-cell">
+                            <span class="term-id">11</span>
+                            Monolitsystem
+                            <button class="copy-btn" title="Kopiera term" data-term="Monolitsystem">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-arch">Arkitektur</div>
+                            Stort sammanhållet system med tätt integrerade komponenter. Ger hög kontroll men låg flexibilitet och skalbarhet.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    Wikipedia
+                                    <a href="https://sv.wikipedia.org/wiki/Monolitisk_applikation" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> Förklaring
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- On-premise -->
+                    <tr data-category="arch" data-terms="on-premise lokal drift lokalt datacenter">
+                        <td class="term-cell">
+                            <span class="term-id">12</span>
+                            On-premise
+                            <button class="copy-btn" title="Kopiera term" data-term="On-premise">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-arch">Arkitektur</div>
+                            IT-lösningar som driftas helt i organisationens egna lokaler eller datacenter. Ger full kontroll men höga kapitalkostnader.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    Computer Sweden IT-ordlista
+                                    <a href="https://it-ord.idg.se/ord/on-premises/" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> IT-ordlista
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Outsourcing -->
+                    <tr data-category="it" data-terms="outsourcing externalisering leverantör tjänster">
+                        <td class="term-cell">
+                            <span class="term-id">13</span>
+                            Outsourcing
+                            <button class="copy-btn" title="Kopiera term" data-term="Outsourcing">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-it">IT-styrning</div>
+                            När IT-tjänster överlåts till en extern specialistleverantör. Kan minska kostnader men ökar beroenden.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    Computer Sweden
+                                    <a href="https://it-ord.idg.se/?s=Outsourcing" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> IT-ord
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- PUB-avtal -->
+                    <tr data-category="gdpr" data-terms="pub-avtal personuppgiftsbiträde gdpr artikel 28">
+                        <td class="term-cell">
+                            <span class="term-id">14</span>
+                            PUB-avtal
+                            <button class="copy-btn" title="Kopiera term" data-term="PUB-avtal">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-gdpr">GDPR</div>
+                            Personuppgiftsbiträdesavtal. Krav enligt GDPR artikel 28 för att reglera extern parts behandling av personuppgifter.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    GDPR, Artikel 28
+                                    <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> Lagtext
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Skugg-IT -->
+                    <tr data-category="it" data-terms="skugg-it skuggit oauktoriserad it styrning">
+                        <td class="term-cell">
+                            <span class="term-id">15</span>
+                            Skugg-IT
+                            <button class="copy-btn" title="Kopiera term" data-term="Skugg-IT">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-it">IT-styrning</div>
+                            System som används utan formellt godkännande från IT-ledningen. Skapar säkerhetsrisker och efterlevnadsproblem.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    Computer Sweden
+                                    <a href="https://it-ord.idg.se/ord/skugg-it/" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> IT-ord
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- SaaS -->
+                    <tr data-category="cloud" data-terms="saas software as a service moln programvara">
+                        <td class="term-cell">
+                            <span class="term-id">16</span>
+                            SaaS
+                            <button class="copy-btn" title="Kopiera term" data-term="SaaS">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-cloud">Molnteknik</div>
+                            Software as a Service. Mjukvara levererad som tjänst via internet. Eliminerar behov av lokal installation och underhåll.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    Computer Sweden
+                                    <a href="https://it-ord.idg.se/?s=SaaS" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> IT-ord
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- UX -->
+                    <tr data-category="it" data-terms="ux user experience användarupplevelse användbarhet">
+                        <td class="term-cell">
+                            <span class="term-id">17</span>
+                            UX
+                            <button class="copy-btn" title="Kopiera term" data-term="UX">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </td>
+                        <td class="desc-cell">
+                            <div class="category-tag category-it">IT-styrning</div>
+                            User Experience. Användarens totala upplevelse och effektivitet i systemet. Omfattar både känslomässiga och praktiska aspekter.
+                        </td>
+                        <td class="ref-cell">
+                            <div class="sources-list">
+                                <div class="source-item">
+                                    Computer Sweden IT-ordlista
+                                    <a href="https://it-ord.idg.se/ord/user-experience/" target="_blank" class="source-link">
+                                        <i class="fas fa-external-link-alt"></i> IT-ordlista
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search fa-2x" style="margin-bottom: 1rem; opacity: 0.3;"></i>
+                <h3>Inga begrepp matchar din sökning</h3>
+                <p>Prova ett annat sökord eller återställ filtren.</p>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer med bilaga-information -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="report-title">Bilaga till Utredningsrapport 2025</div>
+            <div class="report-subtitle">"GDPR-Regeluppfyllnad kontra Effektivitet: Balansgång i Digital Transformation"</div>
+            <div class="footer-note">
+                <i class="fas fa-laptop-code" style="margin-right: 0.5rem;"></i>
+                Dokumentet är optimerat för digital granskning och interaktiv användning
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to top button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <script>
+        // Sök- och filterfunktionalitet
+        const searchInput = document.getElementById('searchInput');
+        const filterTags = document.querySelectorAll('.filter-tag');
+        const conceptRows = document.querySelectorAll('#conceptsTable tr');
+        const noResults = document.getElementById('noResults');
+        const visibleCount = document.getElementById('visibleCount');
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        let currentFilter = 'all';
+        
+        // Sökfunktion
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            filterConcepts();
+        });
+        
+        // Filterfunktion
+        filterTags.forEach(tag => {
+            tag.addEventListener('click', function() {
+                // Ta bort active från alla tags
+                filterTags.forEach(t => t.classList.remove('active'));
+                // Lägg till active på klickad tag
+                this.classList.add('active');
+                // Uppdatera filter
+                currentFilter = this.getAttribute('data-filter');
+                filterConcepts();
+            });
+        });
+        
+        // Huvudfilterfunktion
+        function filterConcepts() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            let visibleRows = 0;
+            
+            conceptRows.forEach(row => {
+                const rowTerms = row.getAttribute('data-terms').toLowerCase();
+                const rowCategories = row.getAttribute('data-category');
+                const termText = row.querySelector('.term-cell').textContent.toLowerCase();
+                const descText = row.querySelector('.desc-cell').textContent.toLowerCase();
+                
+                // Kategori-filter
+                const categoryMatch = currentFilter === 'all' || rowCategories.includes(currentFilter);
+                
+                // Sökfilter
+                const searchMatch = searchTerm === '' || 
+                    rowTerms.includes(searchTerm) || 
+                    termText.includes(searchTerm) || 
+                    descText.includes(searchTerm);
+                
+                // Visa/dölj rad
+                if (categoryMatch && searchMatch) {
+                    row.style.display = '';
+                    visibleRows++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            // Uppdatera räknare
+            visibleCount.textContent = visibleRows;
+            
+            // Visa/dölj "inga resultat"-meddelande
+            if (visibleRows === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+        }
+        
+        // Kopiera term-funktion
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const term = this.getAttribute('data-term');
+                navigator.clipboard.writeText(term).then(() => {
+                    // Visa bekräftelse
+                    const originalHTML = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check"></i>';
+                    this.style.color = '#10b981';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalHTML;
+                        this.style.color = '';
+                    }, 1500);
+                });
+            });
+        });
+        
+        // Back to top-funktion
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Lägg till hover-effekt för länkar
+        document.querySelectorAll('.source-link').forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(2px)';
+            });
+            
+            link.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+        
+        // Print-optimering
+        window.addEventListener('beforeprint', () => {
+            document.body.style.fontSize = '12pt';
+            document.querySelectorAll('.concepts-table tbody tr').forEach(row => {
+                row.style.boxShadow = 'none';
+                row.style.borderBottom = '1px solid #ddd';
+            });
+        });
+        
+        // Initiera
+        console.log('Strategisk Begreppsmatris initierad - 17 termer med avancerad filtrering');
+    </script>
+</body>
+</html>
